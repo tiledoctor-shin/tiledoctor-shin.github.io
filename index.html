@@ -81,7 +81,7 @@ const GROUPS=[["전체",null],["단차·물고임",["단차","물고임","고난
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ST={'전':['보수 전',''],'중':['작업 중',''],'후':['보수 후',' after']};
 const card=c=>{const n=c.photos.length;return '<article class="case"><div class="reel"><div class="track">'+
- c.photos.map(([p,l],i)=>{const s=ST[l];return '<figure><img loading="lazy" src="p/'+esc(p)+'.jpg" alt="'+esc(c.apt+' '+c.space+' '+s[0])+'"><span class="stage'+s[1]+'">'+s[0]+'</span>'+(i===0?'<p class="cap"><b>하자</b>'+esc(c.problem)+'</p>':'')+'</figure>'}).join('')+
+ c.photos.map(([p,l],i)=>{const s=ST[l];return '<figure><img loading="lazy" src="p/'+esc(p)+'.jpg?v=2" alt="'+esc(c.apt+' '+c.space+' '+s[0])+'"><span class="stage'+s[1]+'">'+s[0]+'</span>'+(i===0?'<p class="cap"><b>하자</b>'+esc(c.problem)+'</p>':'')+'</figure>'}).join('')+
  '</div><div class="dots">'+c.photos.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>'+
  '<button class="arrow prev" aria-label="이전 사진">‹</button><button class="arrow next" aria-label="다음 사진">›</button></div>'+
  '<p class="meta">'+esc(c.apt)+' · '+esc(c.space)+' · '+esc(c.date)+'</p><h2>'+esc(c.problem)+'</h2>'+
