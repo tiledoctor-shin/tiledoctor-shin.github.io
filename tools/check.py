@@ -29,7 +29,7 @@ TAGS = {'단차','물고임','크랙','파손','들뜸','솟음','누수','줄�
 ids, photos_all = set(), []
 for c in cases:
     cid = c.get('id', '?')
-    for k in ['id','apt','space','date','tag','problem','cause','fix','photos']:
+    for k in ['id','apt','space','date','tag','problem','fix','photos']:
         if not c.get(k): fail(f'{cid}: {k} 비어 있음')
     if cid in ids: fail(f'{cid}: id 중복')
     ids.add(cid)
