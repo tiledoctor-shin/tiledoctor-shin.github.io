@@ -61,7 +61,9 @@ else:
         ov = re.search(r"\.jpg\?v=(\d+)", old)
         changed = subprocess.run(['git','status','--porcelain','p/'], capture_output=True, text=True).stdout.split('\n')
         changed = [l[3:] for l in changed if l.strip()]
-        if changed and ov and ov.group(1) == v.group(1): fail(f'사진 {len(changed)}개 바뀌었는데 ?v={v.group(1)} 그대로')
+        raw = [l for l in subprocess.run(['git','status','--porcelain','p/'], capture_output=True, text=True).stdout.split('\n') if l.strip()]
+        modified = [l for l in raw if 'M' in l[:2]]  # 기존 사진을 고친 경우만 캐시 번호 필요(새 사진·삭제는 불필요)
+        if modified and ov and ov.group(1) == v.group(1): fail(f'기존 사진 {len(modified)}개 바뀌었는데 ?v={v.group(1)} 그대로')
         # 바뀐 사진 모아보기(기록판·동호수 남았는지 눈으로 확인)
         imgs = [Image.open(x).convert('RGB') for x in changed if x.endswith('.jpg') and os.path.exists(x)]
         if imgs:
