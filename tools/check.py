@@ -49,6 +49,11 @@ for c in cases:
         w, h = Image.open(f).size
         if max(w, h) > 1000: fail(f'{f}: 긴 변 {max(w,h)}px (1000 이하)')
     if ph and not any(l == '후' for _, l in ph): warn(f'{cid}: "보수 후" 사진 없음')
+    if c.get('pair'):  # 전·후 맞춘 사진(Pxx_pb, Pxx_pa)
+        for k in ('pb','pa'):
+            f = f'p/{cid}_{k}.jpg'; photos_all.append(f'{cid}_{k}')
+            if not os.path.exists(f): fail(f'{cid}: 맞춘 사진 없음 {f}')
+            elif max(Image.open(f).size) > 1000: fail(f'{f}: 긴 변 1000 넘음')
 unused = set(x[:-4] for x in os.listdir('p') if x.endswith('.jpg')) - set(photos_all)
 if unused: warn(f'안 쓰는 사진 파일: {sorted(unused)}')
 
