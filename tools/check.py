@@ -12,9 +12,10 @@ def fail(m): fails.append(m)
 def warn(m): warns.append(m)
 
 # 1. 상호·전화
-NAME = '타일닥터 신문균'
+NAME = '타일닥터'
 if NAME not in html: fail(f'상호 "{NAME}" 없음')
 if '신사장' in html: fail('옛 이름 "신사장" 남아 있음')
+if '신문균' in html: fail('실명 "신문균" 남아 있음 (상호는 "타일닥터"만)')
 if 'href="tel:01037836781"' not in html: fail('전화 버튼 tel:01037836781 없음')
 
 # 2. 사이트에 넣지 않기로 한 문구
