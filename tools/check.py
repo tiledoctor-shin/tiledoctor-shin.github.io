@@ -54,6 +54,15 @@ for c in cases:
             f = f'p/{cid}_{k}.jpg'; photos_all.append(f'{cid}_{k}')
             if not os.path.exists(f): fail(f'{cid}: 맞춘 사진 없음 {f}')
             elif max(Image.open(f).size) > 1000: fail(f'{f}: 긴 변 1000 넘음')
+# 3-1. 목록용 작은 사진·HTML 미리 쓰기·검색 등록 파일 (tools/build.py 로 만듦)
+for p in set(photos_all):
+    if not os.path.exists(f't/{p}.webp'): fail(f't/{p}.webp 없음 → python3 tools/build.py 실행'); break
+pre = re.search(r'<!--CASES:START-->(.*?)<!--CASES:END-->', html, re.S)
+if not pre: fail('사례 미리 쓰기 자리(<!--CASES:START-->) 없음')
+elif pre.group(1).count('<article class="case">') != len(cases): fail('HTML에 미리 쓴 사례 수가 CASES와 다름 → python3 tools/build.py 실행')
+for f in ['robots.txt', 'sitemap.xml']:
+    if not os.path.exists(f): fail(f'{f} 없음')
+if 'application/ld+json' not in html: fail('검색용 업체 정보(ld+json) 없음')
 unused = set(x[:-4] for x in os.listdir('p') if x.endswith('.jpg')) - set(photos_all)
 if unused: warn(f'안 쓰는 사진 파일: {sorted(unused)}')
 
